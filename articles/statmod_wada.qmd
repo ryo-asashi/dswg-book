@@ -1,0 +1,166 @@
+---
+title: "statmod"
+date: ""
+description: 予測モデリング
+format:
+  html:
+    fig_width: 6
+    fig_height: 4
+---
+
+```{r setup_qmd, include=FALSE}
+
+# install packages
+pkgs <- c("tweedie", "statmod")
+for (pkg in pkgs) {
+  if (!(pkg %in% installed.packages())) {
+    install.packages(pkg)
+  }
+}
+
+# detach packages
+default <- c(".GlobalEnv", "tools:rstudio", "tools:vscode",
+             "package:stats", "package:graphics",
+             "package:grDevices", "package:utils",
+             "package:datasets", "package:methods",
+             "Autoloads", "package:base")
+for (pkg in setdiff(search(), default)) {
+  detach(pkg, character.only = TRUE)
+  }
+
+# clear objects
+remove(list=objects())
+```
+
+## パッケージの概要
+統計モデリングを支援する各種アルゴリズムや関数が含まれており、ELDAと呼ばれる限界希釈法、成長曲線の比較、混合線形モデルなどを含んでいます。また、TweedieやDigamma分布族などの高度な一般化線形モデル関数なども含まれています。
+
+## 使用例：tweedie分布を用いたGLMによる料率較差分析
+会報別冊第261号「アクチュアリー業務におけるRの活用」において、tweedie分布を用いたGLMによる自動車保険の料率較差分析の方法が記載されており、そちらを紹介します。
+
+### データの準備
+使用するデータを準備します。データは会報別冊でも使われている、スウェーデンの保険会社のデータ「mccase.txt」を使用します。こちらは「Non-Life Insurance Pricing with Generalized Linear Models」という書籍で紹介されています。
+
+書籍のサイト：https://staff.math.su.se/esbj/GLMbook/
+
+データの保存先：https://staff.math.su.se/esbj/GLMbook/case.html
+
+なお、このデータはRパッケージのinsuranceDataのうちdataOhlssonと同じものとなりますので、列名は異なりますがそちらを使うこともできます。
+
+まずはテキストからデータを読み込みます。固定長データなので、データ定義を直接記載します。なお、データの保存先から取得する場合、データの最終行に改行文字がない旨の警告が出力される場合があります。
+```{r}
+col_width <- c(2, 1, 1, 1, 2, 1, 8, 4, 8)
+col_name <- c("AGE", "GENDER", "REGION", "VEHTYPE", "VEHAGE", "BONUSCL", "DURATION", "CLAINCNT", "CLAIMAMT")
+
+x <- read.fwf("../data/mccase.txt", widths = c(2, 1, 1, 1, 2, 1, 8, 4, 8), col.names = col_name)
+```
+
+
+データの内容は以下の通りです。（会報別冊より）
+
+| 変数名 | 概要 |
+|:-----------------------------------|:-----------------------------------|
+| AGE | 年齢（0～99） |
+| GENDER | 性別（M：男性、K：女性）|
+| REGION | 地域（1～7） |
+| VEHTYPE | 車両タイプ（1～7） |
+| VEHAGE | 車両年齢（0～99） |
+| BONUSCL | 無事故等級（1～7） |
+| DURATION | 経過件数 |
+| CLAINCNT | 事故件数 |
+| CLAIMAMT | 保険金 |
+
+VEHAGEの料率クラスは1:1年以下、2:2～4年、3:5年以上と定義されるため、これを別の変数にします。
+同様に、BONUSCLの料率クラスは1:1～2等級、2:3～4等級、3:5～7等級と定義されるため、こちらも別の変数にします。
+```{r}
+x$VEHAGE2 <- ifelse(x$VEHAGE <= 1, 1, ifelse(x$VEHAGE <= 4, 2, 3))
+x$BONUSCL2 <- ifelse(x$BONUSCL <= 2, 1, ifelse(x$BONUSCL <= 4, 2, 3))
+```
+
+以下のようなデータが読み込まれています。
+```{r}
+head(x)
+```
+
+保険金総額の確率分布としてTweedie分布を仮定し、GLMを用いてクレームコストの較差および信頼区間を計算します。以下、glm関数の引数であるtweedie関数がstatmodパッケージの関数となります。
+```{r, warning=FALSE}
+library(tweedie)
+library(statmod)
+```
+
+```{r}
+# 信頼区間の幅
+k <- 1.96
+
+# pの初期値
+p.init <- 1.3
+
+# DURATION = 0のデータを除外
+xt <- subset(x, x$DURATION > 0)
+
+# ファクターに変換し、BASEの位置を変更
+for(FactorName in c('REGION', 'VEHTYPE', 'VEHAGE2', 'BONUSCL2')){
+  FactorName_Base <- names(
+    sort(tapply(xt[, 'DURATION'], xt[, FactorName], sum), decreasing = TRUE)[1]
+  )
+  
+  # relevel関数により'FactorName_Base'をFactorの先頭にする
+  # ダミー変数を用いた分析を行うため、as.factor関数により説明変数を因子型に変換
+  xt[, FactorName] <- relevel(as.factor(xt[, FactorName]), FactorName_Base)
+}
+
+```
+
+加工されたxtを確認してみます。DURATIONが0の行が除かれており、因子型の値の付け替えが起きていることが分かります。
+```{r}
+head(xt)
+```
+
+次に、対数尤度を最大にするpをoptim関数によって求めます。(少し時間がかかります)
+```{r}
+# optim関数による最適化計算の対象となる対数尤度をpの関数として定義
+tAIC <- function(p)
+  AICtweedie(glm(CLAIMAMT~REGION+VEHTYPE+VEHAGE2+BONUSCL2,
+                 family = tweedie(p, 0),
+                 offset = log(DURATION),
+                 data = xt))
+
+# optim関数を使ってAICを最小化するpを計算
+total.optim <- optim(p.init, tAIC)
+p <- total.optim$par
+```
+
+最適化によって求められたpの値を確認します。
+```{r}
+p
+```
+
+GLMを実行します。
+```{r}
+total <- glm(CLAIMAMT~REGION+VEHTYPE+VEHAGE2+BONUSCL2,
+             family = tweedie(p, 0),
+             offset = log(DURATION),
+             data = xt)
+
+b <- summary(total)$coefficients[, 1]
+b.se <- summary(total)$coefficients[, 2]
+```
+
+結果を出力します。表示のために数字を丸めますので、cbindでなくdata.frameとします。
+```{r}
+res <- data.frame(
+  Factors = names(b), 
+  Coefficients = b, 
+  `S.E.` = b.se, 
+  Relativities = exp(b), 
+  Conf_Int_L = exp(b - k * b.se), 
+  Conf_Int_U = exp(b + k * b.se),
+  row.names = NULL
+  )
+
+res[, -1] <- round(res[, -1], 3)
+
+write.table(res, row.name = FALSE, sep = "\t")
+```
+
+
