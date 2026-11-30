@@ -1,0 +1,17 @@
+{
+  "hash": "4a7bf5c05e294aaa50f6489075d91298",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"stats::lm\"\ndate: \"2026-11-30\"\ndescription: 統計モデル/R標準\nexecute:\n  freeze: true\n---\n\n## パッケージの概要\n\nRの標準パッケージ `stats` に含まれる `lm()` 関数を用いた単回帰分析の最小例です。\n\n## モデルの当てはめと結果\n\n組み込みデータセット `cars`（速度 `speed` と制動距離 `dist`）に対して線形回帰モデルを当てはめます。\n\n\n::: {.cell}\n\n```{.r .cell-code}\nmodel <- lm(dist ~ speed, data = cars)\nsummary(model)\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\n\nCall:\nlm(formula = dist ~ speed, data = cars)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-29.069  -9.525  -2.272   9.215  43.201 \n\nCoefficients:\n            Estimate Std. Error t value Pr(>|t|)    \n(Intercept) -17.5791     6.7584  -2.601   0.0123 *  \nspeed         3.9324     0.4155   9.464 1.49e-12 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 15.38 on 48 degrees of freedom\nMultiple R-squared:  0.6511,\tAdjusted R-squared:  0.6438 \nF-statistic: 89.57 on 1 and 48 DF,  p-value: 1.49e-12\n```\n\n\n:::\n:::\n\n\n## 回帰直線の可視化\n\n観測データと推定された回帰直線をプロットします。\n\n\n::: {.cell}\n\n```{.r .cell-code}\nplot(\n  cars$speed, cars$dist,\n  xlab = \"Speed (mph)\",\n  ylab = \"Stopping Distance (ft)\",\n  main = \"Linear Regression with stats::lm()\",\n  pch = 19, col = \"darkgray\"\n)\nabline(model, col = \"steelblue\", lwd = 2)\n```\n\n::: {.cell-output-display}\n![](stats_lm_files/figure-html/unnamed-chunk-2-1.png){width=576}\n:::\n:::\n",
+    "supporting": [
+      "stats_lm_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
