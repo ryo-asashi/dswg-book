@@ -1,11 +1,10 @@
 ---
 title: "ALEPlot"
 date: "`r Sys.Date()`"
-description: モデル解釈/ALE
-format:
-  html:
-    fig-width: 6
-    fig-height: 4
+# description: "本文冒頭以外の説明文をトップページの一覧に表示したい場合のみコメントを外して記入"
+categories: [モデル解釈, ALE]
+execute:
+  freeze: true
 ---
 
 ## パッケージの概要
