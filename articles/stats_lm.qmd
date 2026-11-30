@@ -1,0 +1,38 @@
+---
+title: "stats::lm"
+date: "`r Sys.Date()`"
+description: 統計モデル/R標準
+execute:
+  freeze: true
+---
+
+## パッケージの概要
+
+Rの標準パッケージ `stats` に含まれる `lm()` 関数を用いた単回帰分析の最小例です。
+
+## モデルの当てはめと結果
+
+組み込みデータセット `cars`（速度 `speed` と制動距離 `dist`）に対して線形回帰モデルを当てはめます。
+
+```{r}
+model <- lm(dist ~ speed, data = cars)
+summary(model)
+```
+
+## 回帰直線の可視化
+
+観測データと推定された回帰直線をプロットします。
+
+```{r}
+#| fig-width: 6
+#| fig-height: 4
+
+plot(
+  cars$speed, cars$dist,
+  xlab = "Speed (mph)",
+  ylab = "Stopping Distance (ft)",
+  main = "Linear Regression with stats::lm()",
+  pch = 19, col = "darkgray"
+)
+abline(model, col = "steelblue", lwd = 2)
+```
