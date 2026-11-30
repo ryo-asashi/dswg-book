@@ -1,6 +1,19 @@
 ---
 title: "パッケージ一覧"
 author: "データサイエンス関連基礎調査部会"
+listing:
+  contents: "articles/*.qmd"
+  type: table
+  fields: [title, description, categories, date]
+  field-display-names:
+    title: "Package"
+    description: "Description"
+    categories: "Category"
+    date: "Updated"
+  categories: true
+  sort: "title asc"
+  filter-ui: true
+  table-hover: true
 ---
 
 このウェブサイトは、アクチュアリーの業務や研究に役立つRパッケージの情報を日本アクチュアリー会の会員に向けて広く提供することを目的として、データサイエンス関連基礎調査部会の情報共有チームが作成したものです。
@@ -8,44 +21,3 @@ author: "データサイエンス関連基礎調査部会"
 ::: {.callout-note appearance="simple"}
 GitHub リポジトリ [dswg-book](https://github.com/ryo-asashi/dswg-book) は情報共有チーム内部で出力結果を事前に参照するために用意されたものであり、会員に直接参照されることを目的としたものではありません。
 :::
-
-```{r, echo = FALSE, message=FALSE, warning=FALSE}
-library(reactable)
-library(htmltools)
-library(rmarkdown)
-library(purrr)
-
-qmd_files <- list.files(
-  "articles"
-  , pattern = "^[^_].*\\.qmd$"
-  , full.names = TRUE
-)
-pkgs_list <- map(
-  qmd_files
-  , function(file) {
-    meta <- yaml_front_matter(file)
-    pkg_name <- tools::file_path_sans_ext(basename(file))
-    data.frame(
-      Package = pkg_name,
-      Description = ifelse(is.null(meta$description), "", meta$description)
-    )
-  }
-)
-pkgs <- do.call(rbind, pkgs_list)
-target_col <- names(pkgs)[1]
-col_defs <- list()
-col_defs[[target_col]] <- colDef(
-  cell = function(value) {
-    url <- sprintf("articles/%s.html", value)
-    tags$a(href = url, target = "_self", value)
-  }
-)
-reactable(
-  pkgs,
-  searchable = TRUE,
-  columns = col_defs,
-  theme = reactableTheme(
-    style = list(fontSize = "15px")
-  )
-)
-```
