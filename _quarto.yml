@@ -1,13 +1,11 @@
 project:
   type: website
-  render:
-    - "**/*.qmd"
-    - "!**/*.rmarkdown"
-    - "!**/*.md"
 
 execute:
   freeze: auto
-  error: true
+
+date: last-modified
+date-format: "YYYY-MM-DD"
 
 website:
   title: "Rパッケージ活用事例集"
