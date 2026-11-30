@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -37,16 +37,19 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-225166397d83c1be35cff883c8125d17.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-386b9b908cdd36f9bf196c507e80019e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -74,29 +77,88 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/core-js-2.5.3/shim.min.js"></script>
-<script src="site_libs/react-18.2.0/react.min.js"></script>
-<script src="site_libs/react-18.2.0/react-dom.min.js"></script>
-<script src="site_libs/reactwidget-2.0.0/react-tools.js"></script>
-<link href="site_libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
-<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-<link href="site_libs/reactable-0.4.5/reactable.css" rel="stylesheet">
-<script src="site_libs/reactable-binding-0.4.5/reactable.js"></script>
+<script>
 
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-description','listing-categories','listing-date',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] }],
+      page: 30,
+    pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
+      searchColumns: ["listing-date","listing-title","listing-author"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">パッケージ一覧</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">パッケージ一覧</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -107,7 +169,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Rパッケージ活用事例集</a> 
@@ -485,11 +547,11 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    </div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(59)</span></div></div></div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -527,16 +589,1067 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<div class="cell">
-<div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-cfe3507adc5ecabb6d9c" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-cfe3507adc5ecabb6d9c">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Package":["actuar","aglm","ALEPlot","C50","class","corrplot","crosstable","DALEX","datatable","distr","distrEx","dplyr","e1071","evd","fastshap","forcats","genlasso","GGally","gghighlight","ggplot2","igraph","iml","ISLR2","ismev","kernlab","lifecontingencies","makedummies","mlbench","modeldata","NipponMap","nnet","palmerpenguins","parsnip","partykit","pdp","plotly","plyr","pROC","psych","purrr","quantmod","randomForest","ranger","readr","readxl","recipes","RODBC","rpart","rsample","shapviz","skimr","stringr","survival","tibble","tidyr","tuneRanger","xgboost","yardstick","YieldCurve"],"Description":["確率分布/保険数理/損害保険/損害額分布","予測モデリング/AGLM","モデル解釈/ALE","予測モデリング/決定木","予測モデリング","可視化","データ処理/クロス集計表","モデル解釈/IML","確率分布/確率変数","確率分布/確率変数","確率分布/確率変数","","","","","","","可視化","","","","","データセット","","機械学習","","","","","","機械学習","","","","","","","","","","","","","前処理","","データ処理/前処理/Tidymodels","","","","","","","","","前処理","","","",""]},"columns":[{"id":"Package","name":"Package","type":"character","cell":[{"name":"a","attribs":{"href":"articles/actuar.html","target":"_self"},"children":["actuar"]},{"name":"a","attribs":{"href":"articles/aglm.html","target":"_self"},"children":["aglm"]},{"name":"a","attribs":{"href":"articles/ALEPlot.html","target":"_self"},"children":["ALEPlot"]},{"name":"a","attribs":{"href":"articles/C50.html","target":"_self"},"children":["C50"]},{"name":"a","attribs":{"href":"articles/class.html","target":"_self"},"children":["class"]},{"name":"a","attribs":{"href":"articles/corrplot.html","target":"_self"},"children":["corrplot"]},{"name":"a","attribs":{"href":"articles/crosstable.html","target":"_self"},"children":["crosstable"]},{"name":"a","attribs":{"href":"articles/DALEX.html","target":"_self"},"children":["DALEX"]},{"name":"a","attribs":{"href":"articles/datatable.html","target":"_self"},"children":["datatable"]},{"name":"a","attribs":{"href":"articles/distr.html","target":"_self"},"children":["distr"]},{"name":"a","attribs":{"href":"articles/distrEx.html","target":"_self"},"children":["distrEx"]},{"name":"a","attribs":{"href":"articles/dplyr.html","target":"_self"},"children":["dplyr"]},{"name":"a","attribs":{"href":"articles/e1071.html","target":"_self"},"children":["e1071"]},{"name":"a","attribs":{"href":"articles/evd.html","target":"_self"},"children":["evd"]},{"name":"a","attribs":{"href":"articles/fastshap.html","target":"_self"},"children":["fastshap"]},{"name":"a","attribs":{"href":"articles/forcats.html","target":"_self"},"children":["forcats"]},{"name":"a","attribs":{"href":"articles/genlasso.html","target":"_self"},"children":["genlasso"]},{"name":"a","attribs":{"href":"articles/GGally.html","target":"_self"},"children":["GGally"]},{"name":"a","attribs":{"href":"articles/gghighlight.html","target":"_self"},"children":["gghighlight"]},{"name":"a","attribs":{"href":"articles/ggplot2.html","target":"_self"},"children":["ggplot2"]},{"name":"a","attribs":{"href":"articles/igraph.html","target":"_self"},"children":["igraph"]},{"name":"a","attribs":{"href":"articles/iml.html","target":"_self"},"children":["iml"]},{"name":"a","attribs":{"href":"articles/ISLR2.html","target":"_self"},"children":["ISLR2"]},{"name":"a","attribs":{"href":"articles/ismev.html","target":"_self"},"children":["ismev"]},{"name":"a","attribs":{"href":"articles/kernlab.html","target":"_self"},"children":["kernlab"]},{"name":"a","attribs":{"href":"articles/lifecontingencies.html","target":"_self"},"children":["lifecontingencies"]},{"name":"a","attribs":{"href":"articles/makedummies.html","target":"_self"},"children":["makedummies"]},{"name":"a","attribs":{"href":"articles/mlbench.html","target":"_self"},"children":["mlbench"]},{"name":"a","attribs":{"href":"articles/modeldata.html","target":"_self"},"children":["modeldata"]},{"name":"a","attribs":{"href":"articles/NipponMap.html","target":"_self"},"children":["NipponMap"]},{"name":"a","attribs":{"href":"articles/nnet.html","target":"_self"},"children":["nnet"]},{"name":"a","attribs":{"href":"articles/palmerpenguins.html","target":"_self"},"children":["palmerpenguins"]},{"name":"a","attribs":{"href":"articles/parsnip.html","target":"_self"},"children":["parsnip"]},{"name":"a","attribs":{"href":"articles/partykit.html","target":"_self"},"children":["partykit"]},{"name":"a","attribs":{"href":"articles/pdp.html","target":"_self"},"children":["pdp"]},{"name":"a","attribs":{"href":"articles/plotly.html","target":"_self"},"children":["plotly"]},{"name":"a","attribs":{"href":"articles/plyr.html","target":"_self"},"children":["plyr"]},{"name":"a","attribs":{"href":"articles/pROC.html","target":"_self"},"children":["pROC"]},{"name":"a","attribs":{"href":"articles/psych.html","target":"_self"},"children":["psych"]},{"name":"a","attribs":{"href":"articles/purrr.html","target":"_self"},"children":["purrr"]},{"name":"a","attribs":{"href":"articles/quantmod.html","target":"_self"},"children":["quantmod"]},{"name":"a","attribs":{"href":"articles/randomForest.html","target":"_self"},"children":["randomForest"]},{"name":"a","attribs":{"href":"articles/ranger.html","target":"_self"},"children":["ranger"]},{"name":"a","attribs":{"href":"articles/readr.html","target":"_self"},"children":["readr"]},{"name":"a","attribs":{"href":"articles/readxl.html","target":"_self"},"children":["readxl"]},{"name":"a","attribs":{"href":"articles/recipes.html","target":"_self"},"children":["recipes"]},{"name":"a","attribs":{"href":"articles/RODBC.html","target":"_self"},"children":["RODBC"]},{"name":"a","attribs":{"href":"articles/rpart.html","target":"_self"},"children":["rpart"]},{"name":"a","attribs":{"href":"articles/rsample.html","target":"_self"},"children":["rsample"]},{"name":"a","attribs":{"href":"articles/shapviz.html","target":"_self"},"children":["shapviz"]},{"name":"a","attribs":{"href":"articles/skimr.html","target":"_self"},"children":["skimr"]},{"name":"a","attribs":{"href":"articles/stringr.html","target":"_self"},"children":["stringr"]},{"name":"a","attribs":{"href":"articles/survival.html","target":"_self"},"children":["survival"]},{"name":"a","attribs":{"href":"articles/tibble.html","target":"_self"},"children":["tibble"]},{"name":"a","attribs":{"href":"articles/tidyr.html","target":"_self"},"children":["tidyr"]},{"name":"a","attribs":{"href":"articles/tuneRanger.html","target":"_self"},"children":["tuneRanger"]},{"name":"a","attribs":{"href":"articles/xgboost.html","target":"_self"},"children":["xgboost"]},{"name":"a","attribs":{"href":"articles/yardstick.html","target":"_self"},"children":["yardstick"]},{"name":"a","attribs":{"href":"articles/YieldCurve.html","target":"_self"},"children":["YieldCurve"]}]},{"id":"Description","name":"Description","type":"character"}],"searchable":true,"theme":{"style":{"fontSize":"15px"}},"dataKey":"dc6cddb6ef0cc12d99825ffe0de45d36"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+
+
+
+
+<div class="quarto-listing quarto-listing-container-table" id="listing-listing">
+<div class="listing-actions-group">
+   <div class="input-group input-group-sm quarto-listing-sort">
+    <span class="input-group-text"><i class="bi bi-sort-down"></i></span>
+    <select id="listing-listing-sort" class="form-select" aria-label="Order By" onchange="window['quarto-listings']['listing-listing'].sort(this.options[this.selectedIndex].value, { order: this.options[this.selectedIndex].getAttribute('data-direction')})">
+      <option value="" disabled="" selected="" hidden="">Order By</option>
+      <option value="index" data-direction="asc">Default</option>
+      <option value="listing-date-sort" data-direction="asc">
+        Updated - Oldest
+      </option>
+      <option value="listing-date-sort" data-direction="desc">
+        Updated - Newest
+      </option>
+      <option value="listing-title-sort" data-direction="asc">
+        Package
+      </option>
+    </select>
+  </div>
+    <div class="input-group input-group-sm quarto-listing-filter">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="text" class="search form-control" placeholder="Filter">
+    </div>
 </div>
-</div>
+<table class="quarto-listing-table table table-hover">
+<thead>
+<tr>
 
+<th>
+<a class="sort" data-sort="listing-title-sort" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Package</a>
+</th>
 
+<th>
+Description
+</th>
 
-</main> <!-- /main -->
+<th>
+Category
+</th>
+
+<th>
+<a class="sort" data-sort="listing-date-sort" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Updated</a>
+</th>
+
+</tr>
+</thead>
+<tbody class="list">
+
+<tr data-index="0" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191180" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="147" data-listing-title-sort="ALEPlot" data-listing-filename-sort="ALEPlot.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/ALEPlot.html" class="title listing-title">ALEPlot</a>
+</td>
+<td>
+<span class="listing-description">モデル解釈/ALE</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="1" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="741" data-listing-title-sort="C50" data-listing-filename-sort="C50.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/C50.html" class="title listing-title">C50</a>
+</td>
+<td>
+<span class="listing-description">予測モデリング/決定木</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="2" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="262" data-listing-title-sort="DALEX" data-listing-filename-sort="DALEX.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/DALEX.html" class="title listing-title">DALEX</a>
+</td>
+<td>
+<span class="listing-description">モデル解釈/IML</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="3" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="976" data-listing-title-sort="GGally" data-listing-filename-sort="GGally.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/GGally.html" class="title listing-title">GGally</a>
+</td>
+<td>
+<span class="listing-description">可視化</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="4" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="367" data-listing-title-sort="ISLR2" data-listing-filename-sort="ISLR2.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/ISLR2.html" class="title listing-title">ISLR2</a>
+</td>
+<td>
+<span class="listing-description">データセット</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="5" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="355" data-listing-title-sort="NipponMap" data-listing-filename-sort="NipponMap.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/NipponMap.html" class="title listing-title">NipponMap</a>
+</td>
+<td>
+<span class="listing-description">NipponMapは、サークルカルトグラムを含むコロプレス地図作成のための日本のデジタル地図データです。コロプレス地図とは、地図上で統計による階級区分を表現する方法の一つで、統計値を複数の階級に区分し、都道府県等の区域別に、各区域の階級を色分けによって表す地図のことです。カルトグラムとは統計データの大小を地図上の面積や距離の伸縮により表現したもの…</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="6" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1567" data-listing-title-sort="RODBC" data-listing-filename-sort="RODBC.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/RODBC.html" class="title listing-title">RODBC</a>
+</td>
+<td>
+<span class="listing-description">RODBCパッケージはODBC接続を実装したもので、これを用いることでSQLベースのデータベース管理システム(DBMS)をRで取り扱えるようになります。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="7" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="728" data-listing-title-sort="YieldCurve" data-listing-filename-sort="YieldCurve.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/YieldCurve.html" class="title listing-title">YieldCurve</a>
+</td>
+<td>
+<span class="listing-description">YieldCurveはパラメトリックなイールドカーブを生成することができるパッケージです。金利データをインプットすると、Nelson-Siegel、またはSvenssonのモデルに基づくパラメータを推定し、イールドカーブを生成します。また、このパッケージには、連邦準備銀行（FRB）と欧州中央銀行（ECB）の金利のデータセットも含まれています。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="8" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="490" data-listing-title-sort="actuar" data-listing-filename-sort="actuar.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/actuar.html" class="title listing-title">actuar</a>
+</td>
+<td>
+<span class="listing-description">確率分布/保険数理/損害保険/損害額分布</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="9" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="775" data-listing-title-sort="aglm" data-listing-filename-sort="aglm.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/aglm.html" class="title listing-title">aglm</a>
+</td>
+<td>
+<span class="listing-description">予測モデリング/AGLM</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="10" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="792" data-listing-title-sort="class" data-listing-filename-sort="class.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/class.html" class="title listing-title">class</a>
+</td>
+<td>
+<span class="listing-description">予測モデリング</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="11" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="889" data-listing-title-sort="corrplot" data-listing-filename-sort="corrplot.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/corrplot.html" class="title listing-title">corrplot</a>
+</td>
+<td>
+<span class="listing-description">可視化</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="12" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="200" data-listing-title-sort="crosstable" data-listing-filename-sort="crosstable.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/crosstable.html" class="title listing-title">crosstable</a>
+</td>
+<td>
+<span class="listing-description">データ処理/クロス集計表</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="13" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2117" data-listing-title-sort="data.table" data-listing-filename-sort="datatable.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/datatable.html" class="title listing-title">data.table</a>
+</td>
+<td>
+<span class="listing-description">確率分布/確率変数</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="14" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="511" data-listing-title-sort="distr" data-listing-filename-sort="distr.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/distr.html" class="title listing-title">distr</a>
+</td>
+<td>
+<span class="listing-description">確率分布/確率変数</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="15" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="408" data-listing-title-sort="distrEx" data-listing-filename-sort="distrEx.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/distrEx.html" class="title listing-title">distrEx</a>
+</td>
+<td>
+<span class="listing-description">確率分布/確率変数</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="16" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="261" data-listing-title-sort="dplyr" data-listing-filename-sort="dplyr.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/dplyr.html" class="title listing-title">dplyr</a>
+</td>
+<td>
+<span class="listing-description">dplyrパッケージは、データフレームに対する「特定の行・列の抽出」や「ソート」などの重要な操作を、とてもシンプルなコードで実現するための関数を備えています。規模の大きなデータを扱うことの多いアクチュアリーにとって、必要不可欠なパッケージの一つです。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="17" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="300" data-listing-title-sort="e1071" data-listing-filename-sort="e1071.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/e1071.html" class="title listing-title">e1071</a>
+</td>
+<td>
+<span class="listing-description">Rのパッケージe1071は、サポートベクトルマシン（Support Vector Machines）やカーネル法に関連する機械学習アルゴリズムやツールを提供するパッケージです。サポートベクトルマシンを実装するためのsvm()関数は、サポートベクトルマシンに特化したC++ライブラリであるlibsvmの機能を利用しています。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="18" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="234" data-listing-title-sort="evd" data-listing-filename-sort="evd.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/evd.html" class="title listing-title">evd</a>
+</td>
+<td>
+<span class="listing-description">evdは、極値理論に基づく統計解析を行うためのパッケージです。 シミュレーション、分布、分位点、密度関数をパラメトリック極値分布に拡張し、以下を計算するフィッティング関数を提供します。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="19" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="29" data-listing-word-count-sort="5733" data-listing-title-sort="fastshap" data-listing-filename-sort="fastshap.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/fastshap.html" class="title listing-title">fastshap</a>
+</td>
+<td>
+<span class="listing-description">fastshapは、予測モデルの解釈手法の一種であるSHAPを、モンテカルロシミュレーションにより計算するパッケージです。 他のパッケージと比較すると、非常に軽量かつ動作原理がシンプルであるのが特徴です。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="20" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="234" data-listing-title-sort="forcats" data-listing-filename-sort="forcats.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/forcats.html" class="title listing-title">forcats</a>
+</td>
+<td>
+<span class="listing-description">forcatsは、factor型のデータを取り扱うための様々な関数を提供しているパッケージです。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="21" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2604" data-listing-title-sort="genlasso" data-listing-filename-sort="genlasso.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/genlasso.html" class="title listing-title">genlasso</a>
+</td>
+<td>
+<span class="listing-description">genlassoパッケージはラッソ正則化線形回帰モデルについて、 通常のものよりも罰則項を一般化したモデルを取り扱うものです。 加えて、フューズドラッソ（Fused LASSO）等の特別なパターンについてはより効率的なアルゴリズムを用意しています。 なお、GLM には対応していません。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="22" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="195" data-listing-title-sort="gghighlight" data-listing-filename-sort="gghighlight.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/gghighlight.html" class="title listing-title">gghighlight</a>
+</td>
+<td>
+<span class="listing-description"><strong>gghighlight</strong> パッケージは、<strong>ggplot2</strong> で作成したプロットの中から、特定の部分だけを強調表示するための機能に特化したツールです。使い方は非常にシンプルで、“ggplot” オブジェクトの最後のレイヤーとして <code>gghighlight()</code> 関数を追加し、強調したいデータの条件を指定するだけ利用できます。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="23" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="73" data-listing-title-sort="ggplot2" data-listing-filename-sort="ggplot2.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/ggplot2.html" class="title listing-title">ggplot2</a>
+</td>
+<td>
+<span class="listing-description">ggplot2は、一貫性のある文法を用いてグラフを作成することのできるパッケージであり、Rでモダンな分析環境を構築するためのパッケージ群である「tidyverse」に含まれます。 なお、ggplot2については、アクチュアリージャーナル第１１２号内の「Rを用いたデータの可視化技術解説書」の付録２でも紹介されています。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="24" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="406" data-listing-title-sort="igraph" data-listing-filename-sort="igraph.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/igraph.html" class="title listing-title">igraph</a>
+</td>
+<td>
+<span class="listing-description"><code>igraph</code> は、グラフ（ネットワークグラフ）を扱うためのパッケージで、グラフ（<code>igraph</code> オブジェクト）の作成や基本的な分析を簡単なコードで実行することができます。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="25" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="282" data-listing-title-sort="iml" data-listing-filename-sort="iml.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/iml.html" class="title listing-title">iml</a>
+</td>
+<td>
+<span class="listing-description">imlパッケージは、予測モデルを解釈するために開発された可視化手法を統一的な記法で実行するためのパッケージです。imlパッケージでは、予測モデルにPredictor$new関数を適用することで、Predictorオブジェクトが作成されます。このPredictorオブジェクトに対して、imlパッケージのさまざまな関数を適用することで、PDP、ICE…</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="26" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="285" data-listing-title-sort="ismev" data-listing-filename-sort="ismev.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/ismev.html" class="title listing-title">ismev</a>
+</td>
+<td>
+<span class="listing-description">ismevは、極値理論に基づく統計解析を行うためのパッケージです。 Stuart Colesによる極値理論を紹介する著書『An Introduction to Statistical Modeling of Extreme Values』に登場する計算をサポートする関数が含まれています。…</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="27" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="520" data-listing-title-sort="kernlab" data-listing-filename-sort="kernlab.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/kernlab.html" class="title listing-title">kernlab</a>
+</td>
+<td>
+<span class="listing-description">機械学習</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="28" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="221" data-listing-title-sort="lifecontingencies" data-listing-filename-sort="lifecontingencies.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/lifecontingencies.html" class="title listing-title">lifecontingencies</a>
+</td>
+<td>
+<span class="listing-description">lifecontingenciesは、ファイナンスや人口統計、保険数理の標準的な計算を実行することができるパッケージです。生命保険のリスク評価を実行するための包括的なツールセットとなっています。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="29" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="521" data-listing-title-sort="makedummies" data-listing-filename-sort="makedummies.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/makedummies.html" class="title listing-title">makedummies</a>
+</td>
+<td>
+<span class="listing-description">makedummiesパッケージは、データフレームのfactor型変数(カテゴリ変数)をダミー変数化する関数を提供します。 簡単な指定で一度に複数の列を加工することが出来る点が特徴です。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="30" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="232" data-listing-title-sort="mlbench" data-listing-filename-sort="mlbench.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/mlbench.html" class="title listing-title">mlbench</a>
+</td>
+<td>
+<span class="listing-description">mlbenchには、機械学習モデルの性能を比較・評価するベンチマーク課題用のデータセット、およびデータを生成するための関数が用意されています。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="31" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2509" data-listing-title-sort="modeldata" data-listing-filename-sort="modeldata.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/modeldata.html" class="title listing-title">modeldata</a>
+</td>
+<td>
+<span class="listing-description">modeldataには、Rにおけるモデリングや機械学習のためのツール群として有名なtidymodelsパッケージ[1]のドキュメントやテストに使用されたデータセットが含まれており、これらは様々な機械学習や予測モデリングのサンプルデータとしても活用することができます。…</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="32" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="617" data-listing-title-sort="nnet" data-listing-filename-sort="nnet.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/nnet.html" class="title listing-title">nnet</a>
+</td>
+<td>
+<span class="listing-description">機械学習</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="33" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="492" data-listing-title-sort="pROC" data-listing-filename-sort="pROC.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/pROC.html" class="title listing-title">pROC</a>
+</td>
+<td>
+<span class="listing-description">pROCパッケージは、ROC曲線（Receiver Operating Characteristic…</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="34" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="677" data-listing-title-sort="palmerpenguins" data-listing-filename-sort="palmerpenguins.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/palmerpenguins.html" class="title listing-title">palmerpenguins</a>
+</td>
+<td>
+<span class="listing-description">palmerpenguins パッケージは、南極大陸のパルマ―群島に生息する三種類のペンギン（Gentoo：ジェンツーペンギン、Adelie：アデリーペンギン、Chinstrap：ヒゲペンギン）の体長や体重などに関する penguins データセットなどを収録したパッケージです。特に、penguins…</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="35" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="807" data-listing-title-sort="parsnip" data-listing-filename-sort="parsnip.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/parsnip.html" class="title listing-title">parsnip</a>
+</td>
+<td>
+<span class="listing-description">parsnipは、機械学習や予測モデリングを行うパッケージ群tidymodelsに含まれるパッケージで、様々なモデルを統一的な記法で使用するためのインターフェースを提供します。…</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="36" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="35" data-listing-title-sort="partykit" data-listing-filename-sort="partykit.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/partykit.html" class="title listing-title">partykit</a>
+</td>
+<td>
+<span class="listing-description">決定木の構造を備えた回帰・分類モデルを表現、要約、可視化するためのパッケージです。主に、rpartやRWekaパッケージで構築されたモデルの可視化に対応しています。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="37" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="222" data-listing-title-sort="pdp" data-listing-filename-sort="pdp.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/pdp.html" class="title listing-title">pdp</a>
+</td>
+<td>
+<span class="listing-description">pdpパッケージは、予測モデルとデータをもとに、PDP (Partial Dependence Plot、部分依存図) を作成する機能を実装したパッケージです。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="38" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="329" data-listing-title-sort="plotly" data-listing-filename-sort="plotly.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/plotly.html" class="title listing-title">plotly</a>
+</td>
+<td>
+<span class="listing-description">plotlyは、インタラクティブなグラフを作成することのできるパッケージです。 baseのplotや、ggplot2では出力したグラフは固定されますが、plotlyでは、 出力したグラフを動かすことができます。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="39" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="795" data-listing-title-sort="plyr" data-listing-filename-sort="plyr.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/plyr.html" class="title listing-title">plyr</a>
+</td>
+<td>
+<span class="listing-description">plyrパッケージはデータフレーム等のグループ化集計（グループごとに分割し、適用し、まとめる）に特化したパッケージです。 データフレーム操作パッケージとして名高いdplyrパッケージの前身にあたりますが、本パッケージは配列などのデータフレーム以外の操作にも対応しているのが特徴です。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="40" data-listing-file-modified-sort="1796034191182" data-listing-reading-time-sort="1" data-listing-word-count-sort="47" data-listing-title-sort="psych" data-listing-filename-sort="psych.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/psych.html" class="title listing-title">psych</a>
+</td>
+<td>
+<span class="listing-description">psychパッケージをインストールする。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">&nbsp;</span>
+</td>
+
+</tr>
+
+<tr data-index="41" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="146" data-listing-title-sort="purrr" data-listing-filename-sort="purrr.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/purrr.html" class="title listing-title">purrr</a>
+</td>
+<td>
+<span class="listing-description">purrrは、ベクトルやリストに対して関数を適用し、データの加工や操作を効果的に行うためのユーティリティ関数や操作を提供します。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="42" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="68" data-listing-title-sort="quantmod" data-listing-filename-sort="quantmod.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/quantmod.html" class="title listing-title">quantmod</a>
+</td>
+<td>
+<span class="listing-description">quantmodパッケージをインストールする。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="43" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191182" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="105" data-listing-title-sort="randomForest" data-listing-filename-sort="randomForest.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/randomForest.html" class="title listing-title">randomForest</a>
+</td>
+<td>
+<span class="listing-description">機械学習におけるRandomForestモデルを構築できます。RandomForestモデルとは、多数の決定木を集めてそれらの予測値よりモデル全体の予測値を算出する、アンサンブルモデルの一種です。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="44" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="816" data-listing-title-sort="ranger" data-listing-filename-sort="ranger.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/ranger.html" class="title listing-title">ranger</a>
+</td>
+<td>
+<span class="listing-description">機械学習におけるランダムフォレストモデルを構築できます。ランダムフォレストは、分類木、回帰木のアンサンブル学習による予測モデルであり、分類木のアンサンブルでは確率予測の出力もサポートしています。また、生存時間解析にランダムフォレストを応用するランダムサバイバルフォレストモデルも構築可能です。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="45" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="102" data-listing-title-sort="readr" data-listing-filename-sort="readr.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/readr.html" class="title listing-title">readr</a>
+</td>
+<td>
+<span class="listing-description">前処理</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="46" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="519" data-listing-title-sort="readxl" data-listing-filename-sort="readxl.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/readxl.html" class="title listing-title">readxl</a>
+</td>
+<td>
+<span class="listing-description"><code>readxl</code>はExcelブックをRで読み込むためのパッケージです。 列名やデータ型をある程度自動で判定し、テーブルの形で(<code>data.frame</code>型として)データを読み込むことが出来ます。 読み取りたい領域をセル番地等で指定することも可能です。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="47" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="19" data-listing-word-count-sort="3747" data-listing-title-sort="recipes" data-listing-filename-sort="recipes.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/recipes.html" class="title listing-title">recipes</a>
+</td>
+<td>
+<span class="listing-description">データ処理/前処理/Tidymodels</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="48" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="463" data-listing-title-sort="rpart" data-listing-filename-sort="rpart.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/rpart.html" class="title listing-title">rpart</a>
+</td>
+<td>
+<span class="listing-description">rpart (Recursive Partitioning And Regression Trees)は、再帰的分割（データをグループに分けることを繰り返して木構造を作る手法）によって回帰木・分類木を構築するためのパッケージです。また、rpart.plot パッケージを用いることで、決定木をより見やすい形で可視化することができます。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="49" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1189" data-listing-title-sort="rsample" data-listing-filename-sort="rsample.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/rsample.html" class="title listing-title">rsample</a>
+</td>
+<td>
+<span class="listing-description">rsampleはtidymodelsに含まれるパッケージのうちのひとつで、データ分割・リサンプリングに関する機能を提供します。 学習データと評価データの分割、k分割交差検証やブートストラップ法などが行えるほか、 層化抽出や時系列データの分割にも対応しています。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="50" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1119" data-listing-title-sort="shapviz" data-listing-filename-sort="shapviz.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/shapviz.html" class="title listing-title">shapviz</a>
+</td>
+<td>
+<span class="listing-description">shapvizは、予測モデルの解釈手法の一種であるSHAPの可視化に特化したパッケージです。 treeshapやkernelshap等のSHAPを計算するパッケージと組み合わせて使用します。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="51" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="178" data-listing-title-sort="skimr" data-listing-filename-sort="skimr.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/skimr.html" class="title listing-title">skimr</a>
+</td>
+<td>
+<span class="listing-description"><strong>skimr</strong> パッケージはデータフレームの要約に特化したパッケージです。<code>skimr()</code> 関数を用いることで、R の標準関数である <code>summary()</code> よりも詳細かつ視認性の高い要約を得ることができます。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="52" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="100" data-listing-title-sort="stringr" data-listing-filename-sort="stringr.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/stringr.html" class="title listing-title">stringr</a>
+</td>
+<td>
+<span class="listing-description">stringrは、文字列を操作するための関数群を提供するパッケージです。また、このパッケージは、Rでモダンな分析環境を構築するためのパッケージ群である「tidyverse」に含まれています。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="53" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="530" data-listing-title-sort="survival" data-listing-filename-sort="survival.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/survival.html" class="title listing-title">survival</a>
+</td>
+<td>
+<span class="listing-description"><strong>survival</strong>は R で生存時間解析を行うためのパッケージで、生存関数やハザード関数に関する推定・検定などを行うための機能が実装されています。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="54" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="67" data-listing-title-sort="tibble" data-listing-filename-sort="tibble.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/tibble.html" class="title listing-title">tibble</a>
+</td>
+<td>
+<span class="listing-description">tibbleは、従来のdata.frameを洗練させたデータ構造tibbleを作成することのできるパッケージです。また、このパッケージは、Rでモダンな分析環境を構築するためのパッケージ群である「tidyberse」に含まれています。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="55" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="264" data-listing-title-sort="tidyr" data-listing-filename-sort="tidyr.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/tidyr.html" class="title listing-title">tidyr</a>
+</td>
+<td>
+<span class="listing-description">前処理</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="56" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="698" data-listing-title-sort="tuneRanger" data-listing-filename-sort="tuneRanger.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/tuneRanger.html" class="title listing-title">tuneRanger</a>
+</td>
+<td>
+<span class="listing-description">機械学習におけるランダムフォレストモデルの構築を行えます。また、tuneRangerではハイパーパラメータのチューニングを行う機能も提供されます。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="57" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="867" data-listing-title-sort="xgboost" data-listing-filename-sort="xgboost.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/xgboost.html" class="title listing-title">xgboost</a>
+</td>
+<td>
+<span class="listing-description">xgboostパッケージは、勾配ブースティング決定木（Gradient Boosting Decision Tree, GBDT）を高速に実装したパッケージとなります。分類問題、回帰問題のどちらの問題にも対応可です。</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+<tr data-index="58" data-listing-date-sort="NaN" data-listing-file-modified-sort="1796034191183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1251" data-listing-title-sort="yardstick" data-listing-filename-sort="yardstick.qmd" onclick="href = this.querySelector('a').getAttribute('href');
+ if (href) { window.location=href ; return false; }">
+<td>
+<a href="./articles/yardstick.html" class="title listing-title">yardstick</a>
+</td>
+<td>
+<span class="listing-description">yardstickは機械学習や予測モデリングを行うためのパッケージ群tidymodelsに含まれており、構築したモデルの性能を評価するための指標(評価指標)を計算する機能を提供するパッケージです。…</span>
+</td>
+<td>
+<span class="listing-categories">&nbsp;</span>
+</td>
+<td>
+<span class="listing-date">Invalid Date</span>
+</td>
+
+</tr>
+
+</tbody>
+</table>
+<div class="listing-no-matching d-none">No matching items</div>
+<nav id="listing-pagination" class="listing-pagination" aria-label="Page Navigation">
+  <ul class="pagination"></ul>
+</nav>
+</div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -615,7 +1728,8 @@ ul.task-list li input[type="checkbox"] {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -624,8 +1738,69 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -639,6 +1814,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -801,44 +1977,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -936,6 +2122,9 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
