@@ -5,24 +5,17 @@
 .Ruserdata
 .Renviron
 
-.quarto/
-
+# Quarto generated files (※ _freeze/ は意図的に除外しない)
+/.quarto/
 _book/
 _site/
 _cache/
+**/*.quarto_ipynb
 
-# Other common files
+# Rendered outputs (GitHub Actions でビルドするため不要)
 *.html
 *.pdf
 
-# macOS
+# OS generated files
 .DS_Store
-
-# Windows
 Thumbs.db
-/.quarto/
-
-**/*.quarto_ipynb
-
-# articles list
-articles.csv
