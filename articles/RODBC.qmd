@@ -1,15 +1,10 @@
 ---
 title: "RODBC"
-author: "データサイエンス関連基礎調査WG"
-date: "`r Sys.Date()`"
-format:
-  html:
-    toc: true
-    toc-depth: 4
-    fig-width: 6
-    fig-height: 5
-    df-print: "paged"
-    embed-resources: true
+# description: "本文冒頭以外の説明文をトップページの一覧に表示したい場合のみコメントを外して記入"
+categories: [データベース]
+execute:
+  freeze: true
+
 references:
 - id: BIB_RODBC_VIGNETTE
   type: article
