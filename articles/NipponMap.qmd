@@ -1,29 +1,16 @@
 ---
 title: "NipponMap"
-date: "`r Sys.Date()`"
-format:
-  html:
-    fig-width: 6
-    fig-height: 4
+# description: "本文冒頭以外の説明文をトップページの一覧に表示したい場合のみコメントを外して記入"
+categories: [地図]
+execute:
+  freeze: true
 ---
-
-```{r setup, include=FALSE, output=FALSE}
-
-# コード例に使用するデフォルト以外のパッケージを列挙する
-pkgs <- c('NipponMap', 'RColorBrewer', 'foreign')
-
-# install packages
-for (pkg in pkgs){
-  if (!(pkg %in% installed.packages())){
-    install.packages(pkg)
-  }
-}
-
-```
 
 ## パッケージの概要
 
-NipponMapは、サークルカルトグラムを含むコロプレス地図作成のための日本のデジタル地図データです。コロプレス地図とは、地図上で統計による階級区分を表現する方法の一つで、統計値を複数の階級に区分し、都道府県等の区域別に、各区域の階級を色分けによって表す地図のことです。カルトグラムとは統計データの大小を地図上の面積や距離の伸縮により表現したものであり、サークルカルトグラムは区域を円で示し、円の大小で統計データの大小を表現したものです。
+NipponMapは、サークルカルトグラムを含むコロプレス地図作成のための日本のデジタル地図データです。
+
+コロプレス地図とは、地図上で統計による階級区分を表現する方法の一つで、統計値を複数の階級に区分し、都道府県等の区域別に、各区域の階級を色分けによって表す地図のことです。カルトグラムとは統計データの大小を地図上の面積や距離の伸縮により表現したものであり、サークルカルトグラムは区域を円で示し、円の大小で統計データの大小を表現したものです。
 
 ```{r NipponMap, include=FALSE, output=FALSE}
 require(NipponMap)
