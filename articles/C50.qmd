@@ -1,11 +1,9 @@
 ---
 title: "C50"
-date: "`r Sys.Date()`"
-description: 予測モデリング/決定木
-format:
-  html:
-    fig-width: 6
-    fig-height: 3
+# description: "本文冒頭以外の説明文をトップページの一覧に表示したい場合のみコメントを外して記入"
+categories: [予測モデリング, 決定木]
+execute:
+  freeze: true
 ---
 
 ## パッケージの概要
