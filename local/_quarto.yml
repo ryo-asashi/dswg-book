@@ -1,0 +1,12 @@
+project:
+  type: default
+
+execute:
+  freeze: true
+
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    fig-width: 6
+    fig-height: 4
