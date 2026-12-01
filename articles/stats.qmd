@@ -1,0 +1,215 @@
+---
+title: "stats"
+# description: "本文冒頭以外の説明文をトップページの一覧に表示したい場合のみコメントを外して記入"
+categories: [基礎統計, 統計モデリング, 時系列解析, 多変量解析, 数値計算]
+---
+
+## パッケージの概要
+
+`stats` は R に標準で組み込まれている基本パッケージの一つであり、確率分布の計算、仮説検定、線形回帰・一般化線形モデル（GLM）、時系列解析、多変量解析、数値最適化など、統計解析の中核となる機能を一通り提供しています。
+
+追加のパッケージをインストールすることなく、実務・研究のあらゆる場面で利用できる基盤ツールです。
+
+本稿では、`stats` パッケージの主要な機能群を7つの領域に分けて、数理的な要点とあわせて基本的な使い方を紹介します。
+
+1. **線形回帰・一般化線形モデル（`lm`・`glm`・`summary`・`predict`・`step`）**
+2. **確率分布と乱数生成（`d/p/q/r` 関数群・`ecdf`）**
+3. **仮説検定と区間推定（`t.test`・`wilcox.test`・`p.adjust`）**
+4. **非線形回帰と平滑化（`smooth.spline`・`loess`・`splinefun`）**
+5. **時系列解析（`ts`・`stl`・`arima`）**
+6. **多変量解析とクラスタリング（`prcomp`・`kmeans`）**
+7. **数値最適化・求根・数値積分（`uniroot`・`optim`・`integrate`）**
+
+---
+
+## 1. 線形回帰・一般化線形モデル
+
+### 線形回帰モデル（`lm`）
+
+`lm()` は、連続値の目的変数 $Y$ に対して説明変数 $X_1, \dots, X_p$ の線形結合を仮定する線形回帰モデルを当てはめる関数です。
+
+$$Y_i = \beta_0 + \beta_1 X_{i1} + \dots + \beta_p X_{ip} + \varepsilon_i, \quad \varepsilon_i \stackrel{\text{i.i.d.}}{\sim} N(0, \sigma^2)$$
+
+パラメータ $\boldsymbol{\beta}$ は残差平方和を最小化する**最小二乗法（OLS）**によって推定されます（正規誤差の仮定の下では最尤推定量と一致します）。
+
+```{r}
+fit_lm <- lm(mpg ~ wt + hp, data = mtcars)
+summary(fit_lm)
+```
+
+### 予測値の算出（`predict`）
+
+`predict()` に新しいデータフレームを渡すことで予測値を算出できます。`lm` オブジェクトでは `interval` 引数に `"confidence"`（平均値の信頼区間）または `"prediction"`（新規観測値の予測区間）を指定可能です。
+
+```{r}
+new_cars <- data.frame(wt = c(2.5, 3.5), hp = c(110, 180))
+predict(fit_lm, newdata = new_cars, interval = "confidence")
+```
+
+### 一般化線形モデル（`glm`）とリンク関数・最尤推定法
+
+目的変数がカウントデータや二値データ（0/1）、あるいは右に裾の重い正の連続値（保険の支払額など）である場合、目的変数の分布を指数型分布族に拡張した**一般化線形モデル（GLM）**を `glm()` で当てはめます。
+
+GLM では、期待値 $\mu_i = E[Y_i]$ と線形予測子 $\eta_i = \beta_0 + \sum_j \beta_j X_{ij}$ を単調微分可能な**リンク関数（`link`）** $g(\mu_i) = \eta_i$ で結びつけます。逆リンク関数 $\mu_i = g^{-1}(\eta_i)$ を通じることで、$\eta_i \in (-\infty, \infty)$ がどの値をとっても期待値 $\mu_i$ を分布の定義域（例：ポアソン分布なら $\mu_i > 0$、二項分布なら $0 < \mu_i < 1$）に自然に収めることができます。
+
+| `family` | 主な対象データ | 標準のリンク関数（`link`） | 数式表現 |
+|:---|:---|:---|:---|
+| `gaussian` | 連続値（通常の回帰） | `"identity"`（恒等） | $\mu = \eta$ |
+| `binomial` | 二値データ・発生率 | `"logit"`（ロジット） | $\log\frac{\mu}{1-\mu} = \eta$ |
+| `poisson` | 件数・カウントデータ | `"log"`（対数） | $\log \mu = \eta$ |
+| `Gamma` | 正の連続値（支払額など） | `"inverse"`（逆数）※実務では `"log"` も頻用 | $\mu^{-1} = \eta$ |
+
+パラメータの推定には、観測データの対数尤度関数 $\ell(\boldsymbol{\beta})$ を最大化する**最尤推定法（MLE）**が用いられ、内部では**反復重み付き最小二乗法（IRLS）**によって数値的に解が求められます。
+
+```{r}
+fit_glm <- glm(am ~ wt + hp, data = mtcars, family = binomial(link = "logit"))
+summary(fit_glm)
+
+# type = "response" を指定すると逆リンク関数を通した確率スケールが返る
+predict(fit_glm, newdata = new_cars, type = "response")
+```
+
+### モデル選択（`AIC`・`anova`・`step`）
+
+`AIC()`（赤池情報量規準：$\text{AIC} = -2\ell(\hat{\boldsymbol{\beta}}) + 2k$）や入れ子モデル間の逸脱度検定（`anova()`）、ステップワイズ変数選択（`step()`）によってモデルの複雑さと当てはまりのバランスを評価できます。
+
+```{r}
+fit_lm_full <- lm(mpg ~ wt + hp + cyl + disp, data = mtcars)
+AIC(fit_lm_full, fit_lm)
+
+fit_step <- step(fit_lm_full, direction = "both", trace = 0)
+coef(fit_step)
+```
+
+---
+
+## 2. 確率分布と乱数生成
+
+`stats` では、正規分布・対数正規分布・ポアソン分布・ガンマ分布・ワイブル分布などの主要な分布について、接頭辞（`d`: 密度/確率関数、`p`: 累積分布関数、`q`: 分位点関数、`r`: 乱数生成）と分布名を組み合わせた関数群が統一的に用意されています。また、`ecdf()` を用いることで標本データから経験累積分布関数を構築できます。
+
+```{r}
+set.seed(123)
+x_samples <- rlnorm(1000, meanlog = 2, sdlog = 0.5)
+q_95      <- qlnorm(0.95, meanlog = 2, sdlog = 0.5)
+
+fn_ecdf <- ecdf(x_samples)
+plot(fn_ecdf, main = "Empirical vs Theoretical CDF (Log-Normal)", xlab = "x", ylab = "F(x)")
+curve(plnorm(x, meanlog = 2, sdlog = 0.5), add = TRUE, col = "steelblue", lwd = 2)
+legend("bottomright", legend = c("Empirical (ecdf)", "Theoretical (plnorm)"),
+       col = c("black", "steelblue"), lwd = c(1, 2), bty = "n")
+```
+
+---
+
+## 3. 仮説検定と区間推定
+
+パラメトリック検定（`t.test()`・`prop.test()`）、ノンパラメトリック検定（`wilcox.test()`・`ks.test()`）、分割表の検定（`chisq.test()`・`fisher.test()`）に加え、複数の仮説を同時に検定する際の $p$ 値補正（`p.adjust()`）も標準でサポートされています。
+
+```{r}
+g1 <- sleep$extra[sleep$group == 1]
+g2 <- sleep$extra[sleep$group == 2]
+
+# 対応のあるt検定とウィルコクソンの符号順位検定
+t.test(g1, g2, paired = TRUE)$p.value
+wilcox.test(g1, g2, paired = TRUE)$p.value
+
+# 多重比較のp値補正（Holm法 / Benjamini-Hochberg法）
+raw_p <- c(0.004, 0.018, 0.042, 0.150, 0.620)
+p.adjust(raw_p, method = "BH")
+```
+
+---
+
+## 4. 非線形回帰と平滑化
+
+線形モデルでは捉えきれない曲線的な関係や、年齢別死亡率・イールドカーブの平滑化・補間には、`nls()`（非線形最小二乗法）、`smooth.spline()`（平滑化スプライン）、`loess()`（局所多項式回帰）、および補間関数を生成する `splinefun()`・`approxfun()` が利用できます。
+
+```{r}
+fit_spline <- smooth.spline(cars$speed, cars$dist, spar = 0.7)
+fit_loess  <- loess(dist ~ speed, data = cars, span = 0.75)
+
+plot(cars$speed, cars$dist, pch = 19, col = "darkgray",
+     xlab = "Speed", ylab = "Stopping Distance", main = "Smoothing Spline vs LOESS")
+lines(fit_spline, col = "steelblue", lwd = 2)
+lines(cars$speed, predict(fit_loess), col = "firebrick", lwd = 2, lty = 2)
+legend("topleft", legend = c("smooth.spline", "loess"),
+       col = c("steelblue", "firebrick"), lwd = 2, lty = c(1, 2), bty = "n")
+```
+
+離散的なグリッド点から連続的な補間関数を生成する例は以下の通りです。
+
+```{r}
+maturity <- c(1, 2, 5, 10, 20, 30)
+rate     <- c(0.002, 0.004, 0.008, 0.013, 0.018, 0.020)
+
+f_interp <- splinefun(maturity, rate, method = "natural")
+f_interp(c(3, 7, 15))
+```
+
+---
+
+## 5. 時系列解析
+
+等間隔時系列オブジェクト `ts()` の生成から、季節調整分解（`stl()`・`decompose()`）、自己相関の確認（`acf()`・`pacf()`）、および `arima()` や `HoltWinters()` による時系列予測までを標準関数で一貫して実行できます。
+
+```{r}
+log_ap <- log(AirPassengers)
+fit_arima <- arima(log_ap, order = c(0, 1, 1), seasonal = list(order = c(0, 1, 1), period = 12))
+pred_ap   <- predict(fit_arima, n.ahead = 24)
+
+ts.plot(
+  exp(log_ap), exp(pred_ap$pred),
+  exp(pred_ap$pred - 1.96 * pred_ap$se), exp(pred_ap$pred + 1.96 * pred_ap$se),
+  col = c("black", "steelblue", "gray", "gray"),
+  lty = c(1, 1, 2, 2),
+  ylab = "Passengers", main = "24-Month Forecast with SARIMA"
+)
+```
+
+---
+
+## 6. 多変量解析とクラスタリング
+
+教師なし学習の基本手法として、主成分分析（`prcomp()`）、$k$-means クラスタリング（`kmeans()`）、および距離行列に基づく階層的クラスタリング（`dist()`・`hclust()`）が提供されています。
+
+```{r}
+# 主成分分析（変数を標準化して実行）
+pca_res <- prcomp(USArrests, scale. = TRUE)
+summary(pca_res)
+
+# k-means クラスタリング（k = 3）
+set.seed(123)
+km_res <- kmeans(scale(USArrests), centers = 3, nstart = 25)
+table(km_res$cluster)
+```
+
+---
+
+## 7. 数値最適化・求根・数値積分
+
+独自の対数尤度関数の最大化や、キャッシュフローからの内部収益率（IRR）の逆算、閉形式で書けない期待値の数値評価などには、`optim()`（多次元最適化）、`optimize()`（1次元最適化）、`uniroot()`（非線形方程式の求根）、`integrate()`（1次元数値積分）が直接利用できます。
+
+```{r}
+# 1. uniroot() による内部収益率（IRR）の算出
+cf <- c(-100, 30, 40, 50)
+t_vec <- 0:3
+uniroot(function(r) sum(cf / (1 + r)^t_vec), interval = c(0, 1))$root
+
+# 2. optim() による独自対数尤度関数の最大化（ガンマ分布の例）
+set.seed(123)
+y_gam <- rgamma(500, shape = 2.5, scale = 4.0)
+neg_loglik <- function(par) {
+  -sum(dgamma(y_gam, shape = exp(par[1]), scale = exp(par[2]), log = TRUE))
+}
+exp(optim(par = c(0, 0), fn = neg_loglik, method = "BFGS")$par)
+
+# 3. integrate() による数値積分
+integrate(function(x) x * dnorm(x), lower = 1.96, upper = Inf)$value
+```
+
+---
+
+## 参考資料
+
+* R Core Team. [R: A Language and Environment for Statistical Computing (`stats` package documentation)](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/00Index.html).
+* Annette J. Dobson, Adrian G. Barnett (2018). *An Introduction to Generalized Linear Models* (4th ed.), Chapman and Hall/CRC.
