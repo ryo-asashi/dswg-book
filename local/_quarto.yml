@@ -6,6 +6,9 @@ execute:
 
 format:
   html:
+    number-sections: false
+    theme: flatly
+    html-math-method: katex
     toc: true
     toc-depth: 3
     fig-width: 6
