@@ -1,11 +1,9 @@
 ---
 title: "aglm"
-date: "`r Sys.Date()`"
-description: 予測モデリング/AGLM
-format:
-  html:
-    fig-width: 6
-    fig-height: 4
+# description: "本文冒頭以外の説明文をトップページの一覧に表示したい場合のみコメントを外して記入"
+categories: [予測モデリング, GLM, AGLM]
+execute:
+  freeze: true
 ---
 
 ## パッケージの概要

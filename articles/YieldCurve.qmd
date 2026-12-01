@@ -1,12 +1,9 @@
 ---
 title: "YieldCurve"
-date: "`r Sys.Date()`"
-format:
-  html:
-    toc: true
-    toc-depth: 3
-    fig-width: 6
-    fig-height: 5
+# description: "本文冒頭以外の説明文をトップページの一覧に表示したい場合のみコメントを外して記入"
+categories: [金利, イールドカーブ]
+execute:
+  freeze: true
 ---
 
 ```{r setup, include=TRUE, output=FALSE}

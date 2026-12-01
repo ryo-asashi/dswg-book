@@ -4,12 +4,11 @@ author: "データサイエンス関連基礎調査部会"
 listing:
   contents: "articles/*.qmd"
   type: table
-  fields: [title, description, categories, date]
+  fields: [title, description, categories]
   field-display-names:
     title: "Package"
     description: "Description"
     categories: "Category"
-    date: "Updated"
   categories: true
   sort: "title asc"
   filter-ui: true

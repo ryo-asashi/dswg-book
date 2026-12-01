@@ -1,11 +1,9 @@
 ---
 title: "actuar"
-date: "`r Sys.Date()`"
-description: 確率分布/保険数理/損害保険/損害額分布
-format:
-  html:
-    fig-width: 6
-    fig-height: 5
+# description: "本文冒頭以外の説明文をトップページの一覧に表示したい場合のみコメントを外して記入"
+categories: [確率分布, 損害額分布]
+execute:
+  freeze: true
 ---
 
 ## パッケージの概要
